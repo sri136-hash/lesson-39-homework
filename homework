@@ -1,0 +1,52 @@
+from tkinter import *
+from datetime import date
+
+root = Tk()
+root.title("How old am I?")
+root.geometry("500x400")
+root.configure(bg="pink")
+
+# Name
+Label(root, text="What is your name?", bg="pink").pack()
+name_entry = Entry(root)
+name_entry.pack()
+
+# Birthday
+Label(root, text="Enter birthday (YYYY-MM-DD)", bg="pink").pack()
+birthday_entry = Entry(root)
+birthday_entry.pack()
+
+
+def display():
+    name = name_entry.get()
+    birthday_text = birthday_entry.get()
+
+    try:
+        year, month, day = map(int, birthday_text.split("-"))
+        birth_date = date(year, month, day)
+
+        today = date.today()
+        age = today.year - birth_date.year
+
+        if (today.month, today.day) < (birth_date.month, birth_date.day):
+            age -= 1
+
+        result_box.delete(0, END)
+        result_box.insert(
+            0,
+            f"Hi {name}, you are {age} years old"
+        )
+
+    except:
+        result_box.delete(0, END)
+        result_box.insert(0, "Enter date like 2010-05-10")
+
+
+# Button
+Button(root, text="Calculate Age", command=display).pack(pady=10)
+
+# WHITE RESULT BOX (under button)
+result_box = Entry(root, width=40, bg="white")
+result_box.pack(pady=10)
+
+root.mainloop()
